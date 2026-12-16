@@ -27,6 +27,7 @@ export default function ScanPage() {
   const [stage, setStage] = useState(''); // '' | 'uploading' | 'analyzing'
 
   const fileInputRef = useRef(null);
+  const nativeCameraRef = useRef(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
 
@@ -65,8 +66,10 @@ export default function ScanPage() {
 
   const startCamera = async () => {
     setError('');
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setError('Camera access is not supported in this browser. Please upload a photo instead.');
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+      setError(
+        'Live in-browser camera preview requires HTTPS (which works automatically on Render). Tap "Open Phone Camera" below to capture a photo directly over local Wi-Fi.'
+      );
       return;
     }
     try {
@@ -80,7 +83,9 @@ export default function ScanPage() {
         videoRef.current.srcObject = stream;
       }
     } catch {
-      setError('Camera permission denied or unavailable. Switch to Upload Photo or grant permission.');
+      setError(
+        'Live camera permission was blocked or unavailable. Tap "Open Phone Camera" below or switch to Upload Photo.'
+      );
     }
   };
 
@@ -90,7 +95,7 @@ export default function ScanPage() {
     setMode(nextMode);
     if (nextMode === 'upload') {
       stopCamera();
-    } else if (!file) {
+    } else if (!file && window.isSecureContext && navigator.mediaDevices?.getUserMedia) {
       startCamera();
     }
   };
@@ -245,30 +250,51 @@ export default function ScanPage() {
 
             {!file && mode === 'camera' && (
               <div className="stack-md" style={{ alignItems: 'center' }}>
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  style={{
-                    width: '100%',
-                    maxHeight: '380px',
-                    borderRadius: '16px',
-                    background: '#000000',
-                    objectFit: 'cover',
-                  }}
+                <input
+                  ref={nativeCameraRef}
+                  type="file"
+                  accept="image/jpeg,image/png"
+                  capture="environment"
+                  style={{ display: 'none' }}
+                  onChange={(e) => selectFile(e.target.files?.[0])}
                 />
-                {cameraActive ? (
-                  <button type="button" onClick={capturePhoto} className="btn btn--prominent">
-                    <Camera size={18} strokeWidth={2} aria-hidden="true" />
-                    <span>Capture Photo</span>
-                  </button>
-                ) : (
-                  <button type="button" onClick={startCamera} className="btn btn--tinted">
-                    <Camera size={18} strokeWidth={2} aria-hidden="true" />
-                    <span>Enable Camera</span>
-                  </button>
+                {cameraActive && (
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    style={{
+                      width: '100%',
+                      maxHeight: '380px',
+                      borderRadius: '16px',
+                      background: '#000000',
+                      objectFit: 'cover',
+                    }}
+                  />
                 )}
+                <div className="row-wrap" style={{ justifyContent: 'center' }}>
+                  {cameraActive ? (
+                    <button type="button" onClick={capturePhoto} className="btn btn--prominent">
+                      <Camera size={18} strokeWidth={2} aria-hidden="true" />
+                      <span>Capture Photo</span>
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => nativeCameraRef.current?.click()}
+                        className="btn btn--prominent"
+                      >
+                        <Camera size={18} strokeWidth={2} aria-hidden="true" />
+                        <span>Open Phone Camera</span>
+                      </button>
+                      <button type="button" onClick={startCamera} className="btn btn--tinted">
+                        <span>Try Live Stream</span>
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             )}
 

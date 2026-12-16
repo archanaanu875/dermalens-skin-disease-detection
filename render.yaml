@@ -26,6 +26,8 @@ services:
         sync: false
       - key: GEMINI_API_KEY_2
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: ADMIN_RESET_EMAIL
         value: archanaanu875@gmail.com
 
