@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 
-export default function AppShell({ title = 'DermaLens', children }) {
+export default function AppShell({ title = 'DermaLens', layout = 'app', children }) {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -48,6 +48,90 @@ export default function AppShell({ title = 'DermaLens', children }) {
     logout();
     navigate('/login');
   };
+
+  if (layout === 'landing') {
+    return (
+      <div className="app-shell">
+        <header className="toolbar glass">
+          <div className="landing-nav-inner">
+            <Link
+              to="/"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                textDecoration: 'none',
+                color: 'var(--label)',
+              }}
+            >
+              <Activity size={22} strokeWidth={2} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
+              <span className="t-headline">DermaLens</span>
+            </Link>
+
+            <nav className="landing-nav-links" aria-label="Page sections">
+              <a href="#features" className="nav-anchor">Features</a>
+              <a href="#workflow" className="nav-anchor">How It Works</a>
+              <a href="#conditions" className="nav-anchor">Conditions</a>
+              <a href="#nearby-care" className="nav-anchor">Clinic Map</a>
+            </nav>
+
+            <div className="row-wrap">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="btn btn--tinted"
+                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                  >
+                    <span>Dashboard</span>
+                  </Link>
+                  <Link
+                    to="/scan"
+                    className="btn btn--prominent"
+                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                  >
+                    <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
+                    <span>Start Skin Scan</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="btn btn--tinted"
+                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                  >
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="btn btn--prominent"
+                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                  >
+                    <span>Get Started</span>
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main className="landing-screen">{children}</main>
+
+        <nav className="tabbar glass" aria-label="Bottom tab navigation">
+          {mobileTabItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} className="tab">
+                <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell">
