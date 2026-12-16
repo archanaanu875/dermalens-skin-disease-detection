@@ -4,6 +4,7 @@ import { AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
 import DisclaimerBanner from '../components/DisclaimerBanner';
+import PasswordField from '../components/PasswordField';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -121,14 +122,11 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-password" className="field-label">Password (minimum 6 characters)</label>
-            <input
+            <PasswordField
               id="reg-password"
               name="password"
-              type="password"
-              required
               minLength={6}
               autoComplete="new-password"
-              className="field"
               placeholder="Choose a strong password"
               value={form.password}
               onChange={handleChange}

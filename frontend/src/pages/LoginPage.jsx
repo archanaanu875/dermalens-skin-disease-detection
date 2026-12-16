@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
+import PasswordField from '../components/PasswordField';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -68,12 +69,10 @@ export default function LoginPage() {
                 Forgot Password?
               </Link>
             </div>
-            <input
+            <PasswordField
               id="login-password"
-              type="password"
-              required
+              name="password"
               autoComplete="current-password"
-              className="field"
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
