@@ -54,7 +54,7 @@ export default function LoginPage() {
               required
               autoComplete="email"
               className="field"
-              placeholder="you@example.com"
+              placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />

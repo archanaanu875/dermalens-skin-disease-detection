@@ -71,7 +71,7 @@ export default function RegisterPage() {
               required
               autoComplete="name"
               className="field"
-              placeholder="Archana Sharma"
+              placeholder="Enter your full name"
               value={form.name}
               onChange={handleChange}
             />
@@ -86,7 +86,7 @@ export default function RegisterPage() {
               required
               autoComplete="tel"
               className="field"
-              placeholder="+91 98765 43210"
+              placeholder="Enter your WhatsApp number"
               value={form.whatsapp}
               onChange={handleChange}
             />
@@ -101,7 +101,7 @@ export default function RegisterPage() {
               required
               autoComplete="email"
               className="field"
-              placeholder="you@example.com"
+              placeholder="Enter your email"
               value={form.email}
               onChange={handleChange}
             />
@@ -112,7 +112,7 @@ export default function RegisterPage() {
             <LocationField
               id="reg-location"
               name="location"
-              placeholder="Bengaluru, India"
+              placeholder="Enter your city"
               value={form.location}
               onChange={handleChange}
             />
@@ -125,7 +125,7 @@ export default function RegisterPage() {
               name="password"
               minLength={6}
               autoComplete="new-password"
-              placeholder="Choose a strong password"
+              placeholder="Create a password"
               value={form.password}
               onChange={handleChange}
             />

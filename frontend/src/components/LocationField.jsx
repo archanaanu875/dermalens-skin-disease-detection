@@ -10,7 +10,7 @@ export default function LocationField({
   name = 'location',
   value,
   onChange,
-  placeholder = 'Bengaluru, India',
+  placeholder = 'Enter your city',
   required = true,
 }) {
   const [detecting, setDetecting] = useState(false);

@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
               type="text"
               required
               className="field"
-              placeholder="Your registered name"
+              placeholder="Enter your registered name"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
               type="email"
               required
               className="field"
-              placeholder="you@example.com"
+              placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
