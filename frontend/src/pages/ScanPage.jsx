@@ -316,8 +316,8 @@ export default function ScanPage() {
                     <Loader2 size={18} className="spin" aria-hidden="true" />
                     <span>
                       {stage === 'uploading'
-                        ? 'Uploading image securely to Cloudinary…'
-                        : 'Analyzing visual patterns with Gemini AI…'}
+                        ? 'Uploading skin image securely…'
+                        : 'Analyzing visual patterns with AI…'}
                     </span>
                   </div>
                 ) : (

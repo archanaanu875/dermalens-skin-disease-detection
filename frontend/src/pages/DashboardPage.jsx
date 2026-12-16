@@ -29,7 +29,7 @@ export default function DashboardPage() {
             <div className="stack-xs">
               <h1 className="t-title-1">Hello, {user?.name?.split(' ')[0] || 'there'}</h1>
               <p className="t-subhead t-secondary" style={{ margin: 0 }}>
-                Capture or upload a clear skin photo for preliminary Gemini AI review.
+                Capture or upload a clear skin photo for preliminary AI-based review.
               </p>
             </div>
             <Link to="/scan" className="btn btn--prominent">

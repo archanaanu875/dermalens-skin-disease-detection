@@ -9,11 +9,23 @@ import {
   LogOut,
   LogIn,
   Activity,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import { useTheme } from '../context/useTheme';
+
+function scrollToSection(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
 export default function AppShell({ title = 'DermaLens', layout = 'app', children }) {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const navItems = isAuthenticated
@@ -31,7 +43,6 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
         { to: '/register', label: 'Register', icon: User },
       ];
 
-  // Mobile tabbar caps at 4-5 primary items per Apple HIG (tab-bars.md)
   const mobileTabItems = isAuthenticated
     ? [
         { to: '/dashboard', label: 'Home', icon: Home },
@@ -49,6 +60,23 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
     navigate('/login');
   };
 
+  const ThemeToggle = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="theme-toggle-btn"
+      aria-label={isDark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+      aria-pressed={isDark}
+    >
+      {isDark ? (
+        <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
+      ) : (
+        <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
+      )}
+      <span>{isDark ? 'Day' : 'Night'}</span>
+    </button>
+  );
+
   if (layout === 'landing') {
     return (
       <div className="app-shell">
@@ -64,31 +92,41 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
                 color: 'var(--label)',
               }}
             >
-              <Activity size={22} strokeWidth={2} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
+              <Activity size={22} strokeWidth={2} style={{ color: 'var(--medical-mint)' }} aria-hidden="true" />
               <span className="t-headline">DermaLens</span>
             </Link>
 
             <nav className="landing-nav-links" aria-label="Page sections">
-              <a href="#features" className="nav-anchor">Features</a>
-              <a href="#workflow" className="nav-anchor">How It Works</a>
-              <a href="#conditions" className="nav-anchor">Conditions</a>
-              <a href="#nearby-care" className="nav-anchor">Clinic Map</a>
+              <a href="#features" onClick={(e) => scrollToSection(e, 'features')} className="nav-anchor">
+                Features
+              </a>
+              <a href="#workflow" onClick={(e) => scrollToSection(e, 'workflow')} className="nav-anchor">
+                How It Works
+              </a>
+              <a href="#conditions" onClick={(e) => scrollToSection(e, 'conditions')} className="nav-anchor">
+                Conditions
+              </a>
+              <a href="#nearby-care" onClick={(e) => scrollToSection(e, 'nearby-care')} className="nav-anchor">
+                Clinic Map
+              </a>
             </nav>
 
-            <div className="row-wrap">
+            <div className="row-wrap" style={{ gap: '8px' }}>
+              {ThemeToggle}
+
               {isAuthenticated ? (
                 <>
                   <Link
                     to="/dashboard"
                     className="btn btn--tinted"
-                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                    style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
                   >
                     <span>Dashboard</span>
                   </Link>
                   <Link
                     to="/scan"
                     className="btn btn--prominent"
-                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                    style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
                   >
                     <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
                     <span>Start Skin Scan</span>
@@ -99,14 +137,14 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
                   <Link
                     to="/login"
                     className="btn btn--tinted"
-                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                    style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
                   >
                     <span>Sign In</span>
                   </Link>
                   <Link
                     to="/register"
                     className="btn btn--prominent"
-                    style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}
+                    style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
                   >
                     <span>Get Started</span>
                   </Link>
@@ -136,7 +174,6 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
   return (
     <div className="app-shell">
       <div className="split-layout">
-        {/* Wide layout (>= 900px): Liquid Glass macOS-style Sidebar */}
         <aside className="sidebar glass" aria-label="Primary navigation">
           <Link
             to={isAuthenticated ? '/dashboard' : '/'}
@@ -149,7 +186,7 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
               color: 'var(--label)',
             }}
           >
-            <Activity size={22} strokeWidth={2} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
+            <Activity size={22} strokeWidth={2} style={{ color: 'var(--medical-mint)' }} aria-hidden="true" />
             <span className="t-headline">DermaLens</span>
           </Link>
 
@@ -183,28 +220,36 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
           )}
         </aside>
 
-        {/* Main Column */}
         <div style={{ minWidth: 0 }}>
-          {/* Floating Liquid Glass Toolbar */}
           <header className="toolbar glass">
             <div className="row-wrap" style={{ gap: '10px' }}>
               <Activity
                 size={20}
                 strokeWidth={2}
                 aria-hidden="true"
-                style={{ color: 'var(--accent-text)' }}
+                style={{ color: 'var(--medical-mint)' }}
               />
               <span className="t-headline">{title}</span>
             </div>
 
-            <div className="row-wrap">
+            <div className="row-wrap" style={{ gap: '8px' }}>
+              {ThemeToggle}
+
               {isAuthenticated ? (
-                <Link to="/scan" className="btn btn--prominent" style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}>
+                <Link
+                  to="/scan"
+                  className="btn btn--prominent"
+                  style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
+                >
                   <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
                   <span>Start Skin Scan</span>
                 </Link>
               ) : (
-                <Link to="/login" className="btn btn--tinted" style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}>
+                <Link
+                  to="/login"
+                  className="btn btn--tinted"
+                  style={{ minHeight: '40px', padding: '0 14px', fontSize: '0.9375rem' }}
+                >
                   <span>Sign In</span>
                 </Link>
               )}
@@ -215,7 +260,6 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
         </div>
       </div>
 
-      {/* Narrow layout (< 900px): Floating Liquid Glass Tab Bar */}
       <nav className="tabbar glass" aria-label="Bottom tab navigation">
         {mobileTabItems.map((item) => {
           const Icon = item.icon;

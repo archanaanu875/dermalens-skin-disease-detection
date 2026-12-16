@@ -134,10 +134,10 @@ export default function ResultPage() {
             <Info size={14} aria-hidden="true" />
             <span>Severity: {severity}</span>
           </span>
-          {scan.keyUsed && scan.keyUsed !== 'none' && (
+          {scan.status === 'completed' && (
             <span className="status-pill status-pill--green">
               <ShieldCheck size={14} aria-hidden="true" />
-              <span>Processed via Gemini ({scan.keyUsed})</span>
+              <span>AI-Based Preliminary Report</span>
             </span>
           )}
         </div>

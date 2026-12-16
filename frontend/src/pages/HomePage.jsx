@@ -68,9 +68,9 @@ const PLATFORM_FEATURES = [
   },
   {
     icon: Cpu,
-    title: 'Gemini AI + Dual-Key Fallback',
+    title: 'AI Vision + Failover Reliability',
     description:
-      'Structured visual triage powered by Gemini multimodal models with automatic Key 1 to Key 2 failover.',
+      'Structured visual triage powered by advanced AI vision models with automatic dual-channel failover.',
   },
   {
     icon: BookOpen,
@@ -158,9 +158,9 @@ export default function HomePage() {
               />
 
               <p className="t-body t-secondary" style={{ margin: 0 }}>
-                DermaLens combines mobile-ready photo capture, structured Gemini multimodal analysis,
+                DermaLens combines mobile-ready photo capture, structured AI visual analysis,
                 tailored care precautions, and Google Maps specialist discovery — organized in one
-                calm, private health workspace.
+                calm, private clinical workspace.
               </p>
 
               {/* Max 2 prominent/tinted buttons per Apple buttons.md */}
@@ -170,9 +170,15 @@ export default function HomePage() {
                   <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
                 </Link>
 
-                <a href="#features" className="btn btn--tinted">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="btn btn--tinted"
+                >
                   <span>Explore Features</span>
-                </a>
+                </button>
               </div>
 
               <div className="row-wrap t-footnote t-secondary" style={{ paddingTop: '6px', gap: '16px' }}>
@@ -196,7 +202,7 @@ export default function HomePage() {
               animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <SpotlightCard style={{ background: 'var(--bg-2)' }}>
+              <SpotlightCard style={{ background: 'var(--fill-2)' }}>
                 <div className="stack-md">
                   <div className="row-between">
                     <span className="t-caption-1 t-secondary" style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -341,7 +347,7 @@ export default function HomePage() {
               {
                 icon: Sparkles,
                 title: 'AI Pattern Analysis',
-                text: 'Images upload to Cloudinary while our backend requests structured dermatology insights from Gemini.',
+                text: 'Images are stored securely while our backend requests structured dermatology insights from our AI engine.',
               },
               {
                 icon: FileCheck2,

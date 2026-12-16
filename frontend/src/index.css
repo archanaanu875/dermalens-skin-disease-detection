@@ -1,6 +1,79 @@
 @import './styles/apple-tokens.css';
 
-/* Layout utility helpers matching Apple spacing scale */
+/* Global Medical Ambient Backdrop */
+.medical-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(2, 132, 199, 0.14), transparent 60%),
+    radial-gradient(900px 650px at 90% 10%, rgba(13, 148, 136, 0.12), transparent 58%),
+    linear-gradient(180deg, var(--bg-grouped) 0%, var(--bg-2) 100%);
+}
+
+:root[data-theme="dark"] .medical-backdrop {
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(14, 165, 233, 0.20), transparent 60%),
+    radial-gradient(900px 680px at 92% 15%, rgba(20, 184, 166, 0.16), transparent 58%),
+    linear-gradient(180deg, #05111d 0%, #091b2e 52%, #051621 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .medical-backdrop {
+    background:
+      radial-gradient(1100px 700px at 12% -8%, rgba(14, 165, 233, 0.20), transparent 60%),
+      radial-gradient(900px 680px at 92% 15%, rgba(20, 184, 166, 0.16), transparent 58%),
+      linear-gradient(180deg, #05111d 0%, #091b2e 52%, #051621 100%);
+  }
+}
+
+.medical-grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(var(--separator) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.medical-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+.medical-orb--primary {
+  top: -12%;
+  left: -8%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.26) 0%, transparent 70%);
+}
+
+.medical-orb--mint {
+  bottom: -14%;
+  right: -8%;
+  width: 48vw;
+  height: 48vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, transparent 72%);
+}
+
+.medical-orb--indigo {
+  top: 38%;
+  left: 42%;
+  width: 36vw;
+  height: 36vw;
+  max-width: 480px;
+  max-height: 480px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+}
+
+/* Layout utility helpers */
 .stack-xs { display: flex; flex-direction: column; gap: var(--space-1); }
 .stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
 .stack-md { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -89,7 +162,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--tint-blue-bg);
+  background: linear-gradient(135deg, var(--tint-blue-bg), var(--tint-green-bg));
+  border: 1px solid var(--separator);
   color: var(--accent-text);
   display: inline-flex;
   align-items: center;
@@ -108,7 +182,7 @@
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--accent-fill);
+  background: linear-gradient(90deg, var(--accent-fill), var(--medical-mint));
 }
 
 .condition-chip {
@@ -117,8 +191,8 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  background: var(--bg-cell);
-  border: 0.5px solid var(--separator);
+  background: var(--fill-2);
+  border: 1px solid var(--separator);
   color: var(--label);
   font: 500 var(--text-subhead) / 1.2 var(--font);
 }
@@ -127,7 +201,7 @@
   background: linear-gradient(
     110deg,
     var(--accent-text) 25%,
-    var(--label) 48%,
+    var(--medical-mint) 48%,
     var(--accent-text) 72%
   );
   background-size: 220% 100%;
