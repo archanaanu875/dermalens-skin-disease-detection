@@ -5,6 +5,7 @@ import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import PasswordField from '../components/PasswordField';
+import LocationField from '../components/LocationField';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -107,13 +108,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="reg-location" className="field-label">City / Location</label>
-            <input
+            <label htmlFor="reg-location" className="field-label">City / Location (used for nearby clinic map)</label>
+            <LocationField
               id="reg-location"
               name="location"
-              type="text"
-              required
-              className="field"
               placeholder="Bengaluru, India"
               value={form.location}
               onChange={handleChange}

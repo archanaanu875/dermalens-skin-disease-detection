@@ -4,6 +4,7 @@ import { CheckCircle2, AlertCircle, LogOut } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
+import LocationField from '../components/LocationField';
 
 export default function ProfilePage() {
   const { user, refreshProfile, logout } = useAuth();
@@ -125,12 +126,10 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label htmlFor="prof-location" className="field-label">Location</label>
-              <input
+              <label htmlFor="prof-location" className="field-label">Location (used for Google Maps care recommendations)</label>
+              <LocationField
                 id="prof-location"
-                type="text"
-                required
-                className="field"
+                name="location"
                 value={profileForm.location}
                 onChange={(e) => setProfileForm((p) => ({ ...p, location: e.target.value }))}
               />

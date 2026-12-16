@@ -163,6 +163,7 @@ test('createScan controller orchestrates Cloudinary upload, Gemini AI, and knowl
           homeCare: ['Gentle wash'],
           nextSteps: ['See dermatologist if persistent'],
           consultDoctor: true,
+          doctorSpecialty: 'Dermatologist',
           disclaimerNote: 'Preliminary only.',
         },
       }),
@@ -175,7 +176,7 @@ test('createScan controller orchestrates Cloudinary upload, Gemini AI, and knowl
 
     await controller.createScan(
       {
-        user: { _id: '507f1f77bcf86cd799439011' },
+        user: { _id: '507f1f77bcf86cd799439011', location: 'Bengaluru, India' },
         file: { buffer: Buffer.from('jpg-data'), mimetype: 'image/jpeg' },
       },
       {
@@ -198,6 +199,7 @@ test('createScan controller orchestrates Cloudinary upload, Gemini AI, and knowl
     assert.equal(responseJson.scan.status, 'completed');
     assert.equal(responseJson.disease.name, 'Seborrheic Dermatitis');
     assert.equal(responseJson.recommendation.consultDoctor, true);
+    assert.equal(responseJson.userLocation, 'Bengaluru, India');
     assert.equal(responseJson.disclaimer, MEDICAL_DISCLAIMER);
     assert.equal(savedScans.length, 1);
   } finally {

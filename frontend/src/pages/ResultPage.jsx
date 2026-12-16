@@ -10,14 +10,17 @@ import {
   Info,
 } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
+import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
 import DisclaimerBanner from '../components/DisclaimerBanner';
+import NearbyCareMap from '../components/NearbyCareMap';
 import SplitText from '../components/reactbits/SplitText';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 import TiltedCard from '../components/reactbits/TiltedCard';
 
 export default function ResultPage() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [payload, setPayload] = useState(null);
   const [loadedId, setLoadedId] = useState(null);
   const [error, setError] = useState('');
@@ -242,6 +245,13 @@ export default function ResultPage() {
             </div>
           </SpotlightCard>
         </div>
+
+        {/* Google Maps Nearby Care using user's DB signup/profile location */}
+        <NearbyCareMap
+          location={payload.userLocation || user?.location}
+          predictedDisease={scan.predictedDisease}
+          doctorSpecialty={ai.doctorSpecialty || 'Dermatologist'}
+        />
 
         <DisclaimerBanner />
       </div>

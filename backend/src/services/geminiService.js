@@ -60,6 +60,10 @@ export const SKIN_ANALYSIS_SCHEMA = {
       type: Type.BOOLEAN,
       description: 'Whether consulting a qualified dermatologist or doctor is recommended.',
     },
+    doctorSpecialty: {
+      type: Type.STRING,
+      description: 'Recommended medical specialist type for Google Maps search, e.g., Dermatologist, Allergist, or Skin Specialist.',
+    },
     disclaimerNote: {
       type: Type.STRING,
       description: 'Brief clinical reminder that this is preliminary AI guidance, not a medical diagnosis.',
@@ -159,6 +163,7 @@ async function callSingleGeminiKey({
     confidence: Math.min(100, Math.max(0, Number(parsed.confidence) || 0)),
     severity: normalizeSeverity(parsed.severity),
     consultDoctor: parsed.consultDoctor !== false,
+    doctorSpecialty: String(parsed.doctorSpecialty || 'Dermatologist').trim(),
   };
 }
 

@@ -5,6 +5,7 @@ import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/useAuth';
 import AppShell from '../components/AppShell';
 import DisclaimerBanner from '../components/DisclaimerBanner';
+import NearbyCareMap from '../components/NearbyCareMap';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 
 export default function DashboardPage() {
@@ -115,6 +116,13 @@ export default function DashboardPage() {
             </div>
           )}
         </section>
+
+        {user?.location && (
+          <NearbyCareMap
+            location={user.location}
+            doctorSpecialty="Dermatologist"
+          />
+        )}
 
         <DisclaimerBanner compact />
       </div>

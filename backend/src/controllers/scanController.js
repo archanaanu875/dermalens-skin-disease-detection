@@ -1,4 +1,5 @@
 import Scan from '../models/Scan.js';
+import User from '../models/User.js';
 import { MEDICAL_DISCLAIMER } from '../constants/disclaimer.js';
 import { uploadImageBuffer, deleteCloudinaryImage } from '../services/cloudinaryService.js';
 import { analyzeSkinImage } from '../services/geminiService.js';
@@ -57,6 +58,7 @@ export function createScanController(deps = {}) {
           scan,
           disease,
           recommendation,
+          userLocation: req.user?.location || '',
           disclaimer: MEDICAL_DISCLAIMER,
         });
       } catch (error) {
@@ -90,12 +92,18 @@ export function createScanController(deps = {}) {
           return res.status(403).json({ message: 'You do not have access to this scan.' });
         }
 
-        const { disease, recommendation } = await lookupKnowledge(scan.predictedDisease);
+        const [{ disease, recommendation }, owner] = await Promise.all([
+          lookupKnowledge(scan.predictedDisease),
+          scan.userId?.toString() === req.user._id?.toString()
+            ? Promise.resolve(req.user)
+            : User.findById(scan.userId).select('location').catch(() => null),
+        ]);
 
         return res.json({
           scan,
           disease,
           recommendation,
+          userLocation: owner?.location || req.user?.location || '',
           disclaimer: MEDICAL_DISCLAIMER,
         });
       } catch (error) {
