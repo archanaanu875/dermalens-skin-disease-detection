@@ -1,0 +1,318 @@
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  UploadCloud,
+  Camera,
+  RotateCcw,
+  AlertCircle,
+  Loader2,
+  Sparkles,
+} from 'lucide-react';
+import axiosClient from '../api/axiosClient';
+import AppShell from '../components/AppShell';
+import DisclaimerBanner from '../components/DisclaimerBanner';
+import SpotlightCard from '../components/reactbits/SpotlightCard';
+import TiltedCard from '../components/reactbits/TiltedCard';
+
+const MAX_BYTES = 5 * 1024 * 1024;
+const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
+
+export default function ScanPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState('upload'); // 'upload' | 'camera'
+  const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [error, setError] = useState('');
+  const [cameraActive, setCameraActive] = useState(false);
+  const [stage, setStage] = useState(''); // '' | 'uploading' | 'analyzing'
+
+  const fileInputRef = useRef(null);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    setCameraActive(false);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopCamera();
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [stopCamera, previewUrl]);
+
+  const selectFile = (candidate) => {
+    setError('');
+    if (!candidate) return;
+
+    if (!ALLOWED_TYPES.includes(candidate.type)) {
+      setError('Only JPG and PNG images are supported.');
+      return;
+    }
+    if (candidate.size > MAX_BYTES) {
+      setError('Image must be 5 MB or smaller.');
+      return;
+    }
+
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setFile(candidate);
+    setPreviewUrl(URL.createObjectURL(candidate));
+  };
+
+  const startCamera = async () => {
+    setError('');
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError('Camera access is not supported in this browser. Please upload a photo instead.');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraActive(true);
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch {
+      setError('Camera permission denied or unavailable. Switch to Upload Photo or grant permission.');
+    }
+  };
+
+  const handleModeSwitch = (nextMode) => {
+    setError('');
+    if (nextMode === mode) return;
+    setMode(nextMode);
+    if (nextMode === 'upload') {
+      stopCamera();
+    } else if (!file) {
+      startCamera();
+    }
+  };
+
+  const capturePhoto = () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          setError('Could not capture photo. Please try again.');
+          return;
+        }
+        const capturedFile = new File([blob], `skin-capture-${Date.now()}.jpg`, {
+          type: 'image/jpeg',
+        });
+        stopCamera();
+        selectFile(capturedFile);
+      },
+      'image/jpeg',
+      0.92
+    );
+  };
+
+  const resetSelection = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setFile(null);
+    setPreviewUrl('');
+    setError('');
+    if (mode === 'camera') {
+      startCamera();
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!file) {
+      setError('Please select or capture a skin image first.');
+      return;
+    }
+
+    setError('');
+    setStage('uploading');
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const timer = setTimeout(() => {
+      setStage((prev) => (prev === 'uploading' ? 'analyzing' : prev));
+    }, 1400);
+
+    try {
+      const { data } = await axiosClient.post('/scans', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      navigate(`/scans/${data.scan._id}`);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          'AI service is currently busy. Please try again in a moment.'
+      );
+    } finally {
+      clearTimeout(timer);
+      setStage('');
+    }
+  };
+
+  return (
+    <AppShell title="New Skin Scan">
+      <div className="stack-lg" style={{ maxWidth: '720px' }}>
+        <div className="stack-xs">
+          <h1 className="t-title-1">New Skin Scan</h1>
+          <p className="t-subhead t-secondary" style={{ margin: 0 }}>
+            Use bright, even lighting and focus closely on the area of concern.
+          </p>
+        </div>
+
+        {/* Apple Segmented Control (segmented-controls.md) */}
+        <div>
+          <div className="segmented" role="group" aria-label="Image input method">
+            <button
+              type="button"
+              aria-pressed={mode === 'upload'}
+              onClick={() => handleModeSwitch('upload')}
+            >
+              Upload Photo
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === 'camera'}
+              onClick={() => handleModeSwitch('camera')}
+            >
+              Use Camera
+            </button>
+          </div>
+        </div>
+
+        <SpotlightCard>
+          <div className="stack-md">
+            {error && (
+              <div role="alert" className="status-pill status-pill--red" style={{ borderRadius: '12px', padding: '10px 14px' }}>
+                <AlertCircle size={16} strokeWidth={2} aria-hidden="true" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            {!file && mode === 'upload' && (
+              <div
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  selectFile(e.dataTransfer.files?.[0]);
+                }}
+                style={{
+                  border: '1.5px dashed var(--separator)',
+                  borderRadius: '16px',
+                  padding: '36px 20px',
+                  textAlign: 'center',
+                  background: 'var(--bg-2)',
+                }}
+              >
+                <div className="stack-sm" style={{ alignItems: 'center' }}>
+                  <UploadCloud size={32} strokeWidth={1.75} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
+                  <p className="t-headline">Drop a skin photo here</p>
+                  <p className="t-footnote t-secondary" style={{ margin: 0 }}>
+                    JPG or PNG up to 5 MB
+                  </p>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png"
+                    className="visually-hidden"
+                    style={{ display: 'none' }}
+                    onChange={(e) => selectFile(e.target.files?.[0])}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn--tinted"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    Choose Photo
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {!file && mode === 'camera' && (
+              <div className="stack-md" style={{ alignItems: 'center' }}>
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  style={{
+                    width: '100%',
+                    maxHeight: '380px',
+                    borderRadius: '16px',
+                    background: '#000000',
+                    objectFit: 'cover',
+                  }}
+                />
+                {cameraActive ? (
+                  <button type="button" onClick={capturePhoto} className="btn btn--prominent">
+                    <Camera size={18} strokeWidth={2} aria-hidden="true" />
+                    <span>Capture Photo</span>
+                  </button>
+                ) : (
+                  <button type="button" onClick={startCamera} className="btn btn--tinted">
+                    <Camera size={18} strokeWidth={2} aria-hidden="true" />
+                    <span>Enable Camera</span>
+                  </button>
+                )}
+              </div>
+            )}
+
+            {file && previewUrl && (
+              <div className="stack-md">
+                <TiltedCard
+                  imageSrc={previewUrl}
+                  altText="Selected skin area preview"
+                  captionText={`${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`}
+                />
+
+                {stage ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="status-pill status-pill--blue"
+                    style={{ padding: '12px 16px', borderRadius: '14px', justifyContent: 'center' }}
+                  >
+                    <Loader2 size={18} className="spin" aria-hidden="true" />
+                    <span>
+                      {stage === 'uploading'
+                        ? 'Uploading image securely to Cloudinary…'
+                        : 'Analyzing visual patterns with Gemini AI…'}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="row-wrap">
+                    <button type="button" onClick={handleSubmit} className="btn btn--prominent">
+                      <Sparkles size={18} strokeWidth={2} aria-hidden="true" />
+                      <span>Analyze Skin Image</span>
+                    </button>
+                    <button type="button" onClick={resetSelection} className="btn btn--tinted">
+                      <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
+                      <span>Retake Photo</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </SpotlightCard>
+
+        <DisclaimerBanner compact />
+      </div>
+    </AppShell>
+  );
+}

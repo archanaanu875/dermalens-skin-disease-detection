@@ -1,0 +1,148 @@
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import {
+  Home,
+  ScanLine,
+  History,
+  User,
+  ShieldCheck,
+  MessageSquare,
+  LogOut,
+  LogIn,
+  Activity,
+} from 'lucide-react';
+import { useAuth } from '../context/useAuth';
+
+export default function AppShell({ title = 'DermaLens', children }) {
+  const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const navItems = isAuthenticated
+    ? [
+        { to: '/dashboard', label: 'Home', icon: Home },
+        { to: '/scan', label: 'Scan', icon: ScanLine },
+        { to: '/history', label: 'History', icon: History },
+        { to: '/feedback', label: 'Feedback', icon: MessageSquare },
+        { to: '/profile', label: 'Profile', icon: User },
+        ...(isAdmin ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
+      ]
+    : [
+        { to: '/', label: 'Home', icon: Home },
+        { to: '/login', label: 'Sign In', icon: LogIn },
+        { to: '/register', label: 'Register', icon: User },
+      ];
+
+  // Mobile tabbar caps at 4-5 primary items per Apple HIG (tab-bars.md)
+  const mobileTabItems = isAuthenticated
+    ? [
+        { to: '/dashboard', label: 'Home', icon: Home },
+        { to: '/scan', label: 'Scan', icon: ScanLine },
+        { to: '/history', label: 'History', icon: History },
+        ...(isAdmin
+          ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }]
+          : [{ to: '/feedback', label: 'Feedback', icon: MessageSquare }]),
+        { to: '/profile', label: 'Profile', icon: User },
+      ]
+    : navItems;
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  return (
+    <div className="app-shell">
+      <div className="split-layout">
+        {/* Wide layout (>= 900px): Liquid Glass macOS-style Sidebar */}
+        <aside className="sidebar glass" aria-label="Primary navigation">
+          <Link
+            to={isAuthenticated ? '/dashboard' : '/'}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '8px 12px 16px',
+              textDecoration: 'none',
+              color: 'var(--label)',
+            }}
+          >
+            <Activity size={22} strokeWidth={2} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
+            <span className="t-headline">DermaLens</span>
+          </Link>
+
+          <nav className="stack-xs" style={{ flex: 1 }}>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className="sidebar-item"
+                >
+                  <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          {isAuthenticated && (
+            <div style={{ borderTop: '0.5px solid var(--separator)', paddingTop: '12px' }}>
+              <div className="t-footnote t-secondary" style={{ padding: '0 12px 8px' }}>
+                {user?.name}
+              </div>
+              <button type="button" onClick={handleLogout} className="sidebar-item">
+                <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          )}
+        </aside>
+
+        {/* Main Column */}
+        <div style={{ minWidth: 0 }}>
+          {/* Floating Liquid Glass Toolbar */}
+          <header className="toolbar glass">
+            <div className="row-wrap" style={{ gap: '10px' }}>
+              <Activity
+                size={20}
+                strokeWidth={2}
+                aria-hidden="true"
+                style={{ color: 'var(--accent-text)' }}
+              />
+              <span className="t-headline">{title}</span>
+            </div>
+
+            <div className="row-wrap">
+              {isAuthenticated ? (
+                <Link to="/scan" className="btn btn--prominent" style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}>
+                  <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
+                  <span>Start Skin Scan</span>
+                </Link>
+              ) : (
+                <Link to="/login" className="btn btn--tinted" style={{ minHeight: '38px', padding: '0 14px', fontSize: '0.9375rem' }}>
+                  <span>Sign In</span>
+                </Link>
+              )}
+            </div>
+          </header>
+
+          <main className="screen">{children}</main>
+        </div>
+      </div>
+
+      {/* Narrow layout (< 900px): Floating Liquid Glass Tab Bar */}
+      <nav className="tabbar glass" aria-label="Bottom tab navigation">
+        {mobileTabItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink key={item.to} to={item.to} end={item.to === '/'} className="tab">
+              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+              <span>{item.label}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}

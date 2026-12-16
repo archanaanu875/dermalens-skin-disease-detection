@@ -1,0 +1,27 @@
+{
+  "mode": "implement",
+  "objective": "Build full-stack MERN Skin Disease Detection Website with Gemini 2-key fallback, Cloudinary storage, React Bits + Apple HIG UI, Gravitas verification gates, and step-by-step BUILD_GUIDE.md",
+  "acceptance_criteria": [
+    "plan.md updated with Gravitas policy/verification gates, Apple Design Skill HIG rules, and BUILD_GUIDE.md tracking",
+    "BUILD_GUIDE.md maintained step-by-step covering backend, AI pipeline, frontend design, and verification evidence",
+    "Backend passes automated Node test suite covering health, auth/JWT, forgot-password, validation, Gemini 2-key fallback, knowledge auto-create, scans, feedback, and admin RBAC",
+    "Frontend builds cleanly with Vite (0 errors), passes oxlint (0 warnings/errors), preserves dev Agentation toolbar, and applies React Bits + Apple HIG tokens",
+    "Apple Design Skill scripts/contrast.mjs passes >= 4.5:1 contrast check on frontend Apple HIG stylesheet tokens"
+  ],
+  "non_goals": [
+    "Do not hardcode live API keys, MongoDB credentials, or bypass authentication checks",
+    "Do not use Liquid Glass blur inside content cards/body text or break prefers-reduced-motion"
+  ],
+  "risk": "medium",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    "plan.md",
+    "BUILD_GUIDE.md",
+    "README.md",
+    "render.yaml",
+    "backend/",
+    "frontend/",
+    ".gravitas/"
+  ],
+  "verification": "suite"
+}
