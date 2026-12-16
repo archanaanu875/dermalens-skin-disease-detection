@@ -16,12 +16,16 @@ import TiltedCard from '../components/reactbits/TiltedCard';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
+const SYMPTOM_TAGS = ['Itching', 'Redness', 'Pain / Soreness', 'Dry / Scaly', 'Spreading', 'Swelling'];
+const DURATION_OPTIONS = ['Recent (< 1 week)', '1–4 weeks', '1+ month'];
 
 export default function ScanPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState('upload'); // 'upload' | 'camera'
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
+  const [selectedSymptoms, setSelectedSymptoms] = useState([]);
+  const [duration, setDuration] = useState('Recent (< 1 week)');
   const [error, setError] = useState('');
   const [cameraActive, setCameraActive] = useState(false);
   const [stage, setStage] = useState(''); // '' | 'uploading' | 'analyzing'
@@ -137,6 +141,12 @@ export default function ScanPage() {
     }
   };
 
+  const toggleSymptom = (tag) => {
+    setSelectedSymptoms((prev) =>
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag]
+    );
+  };
+
   const handleSubmit = async () => {
     if (!file) {
       setError('Please select or capture a skin image first.');
@@ -148,6 +158,15 @@ export default function ScanPage() {
 
     const formData = new FormData();
     formData.append('image', file);
+    const contextSummary = [
+      selectedSymptoms.length ? `Symptoms: ${selectedSymptoms.join(', ')}` : '',
+      duration ? `Duration: ${duration}` : '',
+    ]
+      .filter(Boolean)
+      .join(' | ');
+    if (contextSummary) {
+      formData.append('symptomsContext', contextSummary);
+    }
 
     const timer = setTimeout(() => {
       setStage((prev) => (prev === 'uploading' ? 'analyzing' : prev));
@@ -305,6 +324,51 @@ export default function ScanPage() {
                   altText="Selected skin area preview"
                   captionText={`${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`}
                 />
+
+                {/* Optional Symptom Context Intake */}
+                <div
+                  className="stack-sm"
+                  style={{
+                    padding: '14px',
+                    borderRadius: '14px',
+                    background: 'var(--fill-2)',
+                    border: '1px solid var(--separator)',
+                  }}
+                >
+                  <span className="t-footnote" style={{ fontWeight: 600 }}>
+                    Optional Symptom Context (improves AI triage accuracy)
+                  </span>
+                  <div className="row-wrap" style={{ gap: '8px' }}>
+                    {SYMPTOM_TAGS.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        aria-pressed={selectedSymptoms.includes(tag)}
+                        onClick={() => toggleSymptom(tag)}
+                        className="condition-chip"
+                        style={{ fontSize: '0.8125rem', padding: '6px 12px' }}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="row-wrap" style={{ gap: '8px', paddingTop: '4px' }}>
+                    <span className="t-caption-1 t-secondary">Duration:</span>
+                    <div className="segmented" role="group" aria-label="Symptom duration">
+                      {DURATION_OPTIONS.map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          aria-pressed={duration === opt}
+                          onClick={() => setDuration(opt)}
+                          style={{ minHeight: '32px', fontSize: '0.8125rem', padding: '0 10px' }}
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
                 {stage ? (
                   <div

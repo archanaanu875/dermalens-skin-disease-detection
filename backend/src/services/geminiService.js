@@ -126,12 +126,16 @@ async function callSingleGeminiKey({
   apiKey,
   imageBuffer,
   mimeType,
+  patientNotes = '',
   model,
   timeoutMs,
   createClient,
 }) {
   const ai = createClient(apiKey);
   const base64Image = imageBuffer.toString('base64');
+  const promptText = patientNotes
+    ? `${ANALYSIS_PROMPT}\n\nOptional patient-reported context: ${patientNotes}`
+    : ANALYSIS_PROMPT;
 
   const response = await runWithTimeout(
     ai.models.generateContent({
@@ -143,7 +147,7 @@ async function callSingleGeminiKey({
             data: base64Image,
           },
         },
-        { text: ANALYSIS_PROMPT },
+        { text: promptText },
       ],
       config: {
         responseMimeType: 'application/json',
@@ -174,6 +178,7 @@ async function callSingleGeminiKey({
 export async function analyzeSkinImage({
   imageBuffer,
   mimeType,
+  patientNotes = '',
   key1 = process.env.GEMINI_API_KEY_1,
   key2 = process.env.GEMINI_API_KEY_2,
   model = DEFAULT_MODEL,
@@ -204,6 +209,7 @@ export async function analyzeSkinImage({
         apiKey: attempt.apiKey,
         imageBuffer,
         mimeType,
+        patientNotes,
         model,
         timeoutMs,
         createClient,

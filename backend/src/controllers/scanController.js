@@ -36,9 +36,12 @@ export function createScanController(deps = {}) {
           status: 'pending',
         });
 
+        const patientNotes = String(req.body?.symptomsContext || '').trim().slice(0, 400);
+
         const { data: aiData, keyUsed } = await runGemini({
           imageBuffer: req.file.buffer,
           mimeType: req.file.mimetype,
+          patientNotes,
         });
 
         const [disease, recommendation] = await Promise.all([

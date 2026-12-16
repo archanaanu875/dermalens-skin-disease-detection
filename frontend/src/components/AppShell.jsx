@@ -15,6 +15,8 @@ import {
 import { useAuth } from '../context/useAuth';
 import { useTheme } from '../context/useTheme';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function scrollToSection(e, id) {
   e.preventDefault();
   const el = document.getElementById(id);
@@ -102,6 +104,9 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
               </a>
               <a href="#workflow" onClick={(e) => scrollToSection(e, 'workflow')} className="nav-anchor">
                 How It Works
+              </a>
+              <a href="#specialists" onClick={(e) => scrollToSection(e, 'specialists')} className="nav-anchor">
+                Specialists
               </a>
               <a href="#conditions" onClick={(e) => scrollToSection(e, 'conditions')} className="nav-anchor">
                 Conditions
@@ -256,7 +261,25 @@ export default function AppShell({ title = 'DermaLens', layout = 'app', children
             </div>
           </header>
 
-          <main className="screen">{children}</main>
+          <main className="screen">
+            {children}
+            <footer
+              className="row-between t-caption-1 t-secondary no-print"
+              style={{
+                marginTop: '36px',
+                paddingTop: '16px',
+                borderTop: '0.5px solid var(--separator)',
+              }}
+            >
+              <span>© {CURRENT_YEAR} DermaLens — Preliminary AI Skin Triage</span>
+              <div className="row-wrap" style={{ gap: '14px' }}>
+                <Link to="/feedback" className="t-secondary" style={{ textDecoration: 'none' }}>Feedback</Link>
+                <a href="mailto:archanaanu875@gmail.com" className="t-secondary" style={{ textDecoration: 'none' }}>
+                  archanaanu875@gmail.com
+                </a>
+              </div>
+            </footer>
+          </main>
         </div>
       </div>
 

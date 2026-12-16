@@ -195,6 +195,194 @@
   border: 1px solid var(--separator);
   color: var(--label);
   font: 500 var(--text-subhead) / 1.2 var(--font);
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.condition-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.condition-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent-fill), var(--medical-mint));
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Visual Hero & Clinical Photography Frames */
+.hero-visual-stage {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--card-glass-border);
+  box-shadow: 0 20px 44px rgba(2, 34, 62, 0.22);
+  background: var(--bg-2);
+}
+
+.hero-visual-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--separator);
+  background: var(--bg-2);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-sheet);
+}
+
+.specialist-card:hover .photo-frame img {
+  transform: scale(1.03);
+}
+
+/* Animated AI Scan Beam Overlay */
+.scan-overlay-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 18, 30, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 210, 255, 0.28);
+  color: #f2f8fc;
+  font: 600 var(--text-caption-1) / 1 var(--font);
+}
+
+.scan-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28);
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.72; }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, #38bdf8, #2dd4bf, transparent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+  pointer-events: none;
+}
+
+.hero-floating-hud {
+  margin: -34px 12px 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* Metric Pills */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.metric-tile {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill-2);
+  border: 1px solid var(--separator);
+}
+
+/* Wave Bars Micro-Visualization */
+.wave-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+
+.wave-bar {
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent), var(--medical-mint));
+}
+
+/* Footer Layout */
+.site-footer {
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 720px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  }
+}
+
+.footer-heading {
+  font-size: var(--text-footnote);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--label);
+  margin-bottom: 6px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--label-2);
+  text-decoration: none;
+  font-size: var(--text-subhead);
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-text);
+}
+
+.footer-bottom {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--separator);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-pulse-dot {
+    animation: none;
+  }
+  .specialist-card:hover .photo-frame img {
+    transform: none;
+  }
 }
 
 .shiny-text {
