@@ -24,7 +24,7 @@ This guide explains **what is happening at every step** as we build the **DermaL
 ## Architecture Overview (How All Parts Connect)
 
 ```text
-Browser (React + Vite + Apple HIG + React Bits + Agentation in Dev)
+Browser (React + Vite + Apple HIG + React Bits)
    │  HTTPS + JWT Bearer Token + Multipart Image
    ▼
 Express Backend API (Node.js + Mongoose + Multer)
@@ -81,7 +81,6 @@ Express Backend API (Node.js + Mongoose + Multer)
   - Public & Auth: [HomePage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/HomePage.jsx), [RegisterPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/RegisterPage.jsx), [LoginPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/LoginPage.jsx), [ForgotPasswordPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/ForgotPasswordPage.jsx), [ProfilePage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/ProfilePage.jsx)
   - Core Scan & Results: [DashboardPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/DashboardPage.jsx), [ScanPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/ScanPage.jsx) (Camera + Gallery via Apple Segmented Control), [ResultPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/ResultPage.jsx), [HistoryPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/HistoryPage.jsx), [FeedbackPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/FeedbackPage.jsx)
   - Admin Console: [AdminDashboardPage.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/pages/AdminDashboardPage.jsx) (Users, Diseases, Recommendations, Feedback, Password Resets)
-  - Dev Tooling: Preserved `{import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}` in [App.jsx](file:///c:/Users/ratan/OneDrive/Desktop/Archana/frontend/src/App.jsx).
 
 **Gravitas Decision Record — Fixing 5 `oxlint` warnings:**
 - Initial `oxlint` run reported 5 warnings (`set-state-in-effect` in `HistoryPage.jsx`, `ResultPage.jsx`, `AuthContext.jsx`, `AdminDashboardPage.jsx`, and `only-export-components` in `AuthContext.jsx`).
@@ -99,7 +98,10 @@ Express Backend API (Node.js + Mongoose + Multer)
 | Frontend Lint | `cd frontend && npm run lint` | `Found 0 warnings and 0 errors.` (24 files) | `VERDICT: PASS` |
 | Frontend Prod Build | `cd frontend && npm run build` | `2772 modules transformed`, built in `996ms` | `VERDICT: PASS` |
 
-> **Live-Cloud Status Update:**
+> **Live-Cloud Status Update (Render Deployed & Verified):**
 > - **MongoDB Atlas (`Cluster0`):** Connected (`ac-2vjzjuw-shard-00-00.ibpbvht.mongodb.net`), Network Access set to `0.0.0.0/0` for Render, and `npm run seed` succeeded (`Seeded admin user: archanaanu875@gmail.com`, `Seeded 10 diseases and recommendations.`) into `skin_disease_db`.
-> - **Cloudinary (`q08qtoi5`):** Configured in `backend/.env` and verified live via `cloudinary.api.ping()` (`status: 'ok'`, `rate_limit_remaining: 499`).
-> - **Remaining keys needed in `backend/.env`:** `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2` (and optional SMTP).
+> - **Cloudinary (`q08qtoi5`):** Configured in `backend/.env` and Render, verified live via `cloudinary.api.ping()` (`status: 'ok'`).
+> - **Gemini AI (`gemini-3.5-flash-lite`):** Configured with `GEMINI_API_KEY_1` and verified live (`SUCCESS: gemini-3.5-flash-lite`).
+> - **Render Live URLs:**
+>   - Frontend Static Site: `https://dermalens-frontend.onrender.com` (`/* -> /index.html` rewrite active, `VITE_API_URL=https://dermalens-backend-uo2b.onrender.com/api`)
+>   - Backend Web Service: `https://dermalens-backend-uo2b.onrender.com` (`CLIENT_URL=https://dermalens-frontend.onrender.com`, `/api/health` → `200 OK`, `"database":"connected"`)

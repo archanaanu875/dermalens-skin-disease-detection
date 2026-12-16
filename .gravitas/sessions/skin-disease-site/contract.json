@@ -5,7 +5,7 @@
     "plan.md updated with Gravitas policy/verification gates, Apple Design Skill HIG rules, and BUILD_GUIDE.md tracking",
     "BUILD_GUIDE.md maintained step-by-step covering backend, AI pipeline, frontend design, and verification evidence",
     "Backend passes automated Node test suite covering health, auth/JWT, forgot-password, validation, Gemini 2-key fallback, knowledge auto-create, scans, feedback, and admin RBAC",
-    "Frontend builds cleanly with Vite (0 errors), passes oxlint (0 warnings/errors), preserves dev Agentation toolbar, and applies React Bits + Apple HIG tokens",
+    "Frontend builds cleanly with Vite (0 errors), passes oxlint (0 warnings/errors), and applies React Bits + Apple HIG tokens",
     "Apple Design Skill scripts/contrast.mjs passes >= 4.5:1 contrast check on frontend Apple HIG stylesheet tokens"
   ],
   "non_goals": [

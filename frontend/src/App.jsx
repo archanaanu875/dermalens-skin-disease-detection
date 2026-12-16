@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Agentation } from 'agentation';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute, AdminRoute } from './components/RouteGuards';
 import HomePage from './pages/HomePage';
@@ -84,7 +83,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-      {import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}
     </AuthProvider>
   );
 }

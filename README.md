@@ -3,7 +3,7 @@
 A full-stack preliminary skin assessment platform built from [basic.md](./basic.md) and documented step-by-step in [BUILD_GUIDE.md](./BUILD_GUIDE.md).
 
 ## Tech Stack
-- **Frontend:** React + Vite + Apple Human Interface Guidelines (`apple-design` skill tokens, two-layer Liquid Glass navigation, automatic system light/dark mode) + React Bits-inspired components + `lucide-react` + `agentation` (dev toolbar)
+- **Frontend:** React + Vite + Apple Human Interface Guidelines (`apple-design` skill tokens, two-layer Liquid Glass navigation, automatic system light/dark mode) + React Bits-inspired components + `lucide-react`
 - **Backend:** Node.js + Express + MongoDB Atlas (Mongoose) + Multer 2.x + Cloudinary + JWT + Nodemailer
 - **AI Engine:** `@google/genai` (`gemini-2.5-flash`) with structured JSON schema and automatic **2-key fallback** (`GEMINI_API_KEY_1` → `GEMINI_API_KEY_2`)
 
@@ -25,7 +25,6 @@ cp .env.example .env   # Set VITE_API_URL=http://localhost:5000/api
 npm install
 npm run dev
 ```
-*(Optional live Agentation browser sync: run `npm run agentation:server` inside `frontend/`.)*
 
 ## Deployment on Render
 - **Backend (Render Web Service):** Root directory `backend`, Build `npm install`, Start `npm start`. Set all variables from `backend/.env.example`.

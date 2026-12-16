@@ -13,7 +13,7 @@ This document translates [basic.md](./basic.md) into a sequential, step-by-step 
 
 | Layer | Technology & Purpose |
 | :--- | :--- |
-| **Frontend** | React + Vite + Tailwind CSS + **Apple Design Skill HIG tokens** + [React Bits](https://reactbits.dev/) + `react-router-dom` + `axios` + `lucide-react` + `agentation` (dev) |
+| **Frontend** | React + Vite + Tailwind CSS + **Apple Design Skill HIG tokens** + [React Bits](https://reactbits.dev/) + `react-router-dom` + `axios` + `lucide-react` |
 | **Backend** | Node.js + Express.js + Mongoose + JWT (`jsonwebtoken`) + `bcryptjs` + `multer` + `cloudinary` + `nodemailer` |
 | **AI Service** | Official Google Gen AI Node SDK (`@google/genai`) using `gemini-2.5-flash` with structured JSON output and **2-key automatic fallback** (`GEMINI_API_KEY_1` → `GEMINI_API_KEY_2`) |
 | **Database** | MongoDB Atlas (`users`, `scans`, `diseases`, `recommendations`, `passwordResetRequests`, `feedback`) |
@@ -220,16 +220,15 @@ npm install @google/genai
 
 **Covers:** Build Order #9 setup + `apple-design` (`references/web-build.md`, `references/tokens.md`, `references/hig/liquid-glass.md`) + React Bits + API client + Auth Context + Medical Disclaimer.
 
-**Packages to install (in `frontend/` — already scaffolded with Vite + `agentation` dev toolbar):**
+**Packages to install (in `frontend/`):**
 ```bash
 npm install react-router-dom axios lucide-react motion
 npm install -D tailwindcss @tailwindcss/vite
 ```
-*(Keep `agentation` in `devDependencies` and preserve `{import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}` inside `frontend/src/App.jsx`.)*
 
 ### Prompt 8
 > Set up the `frontend/` React application combining **Apple Human Interface Guidelines (`.agents/skills/apple-design`)** and subtle **React Bits (`https://reactbits.dev/`)** components:
-> 1. In the already-scaffolded `frontend/` Vite React app, install `react-router-dom`, `axios`, `lucide-react`, `motion`, and Tailwind CSS (preserving `agentation` and `{import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}` in `App.jsx`).
+> 1. In the `frontend/` Vite React app, install `react-router-dom`, `axios`, `lucide-react`, `motion`, and Tailwind CSS.
 > 2. Create `frontend/src/styles/apple-tokens.css` grounded in `.agents/skills/apple-design/assets/apple-style.css` and `references/tokens.md`:
 >    - Automatic light (`#f2f2f7` grouped background, `#ffffff` elevated cells) and dark (`#000000` grouped, `#1c1c1e` cells) modes via `@media (prefers-color-scheme: dark)` — NO app-level dark mode toggle (`dark-mode.md`).
 >    - Contrast-verified semantic tokens (`--label`, `--label-2`, `--accent-fill`, `--accent-text`, `--green`, `--orange`, `--red`) reaching `>= 4.5:1` across all text pairs.
