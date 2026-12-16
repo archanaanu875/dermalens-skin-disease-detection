@@ -26,6 +26,7 @@ import TiltedCard from '../components/reactbits/TiltedCard';
 import heroDermatologistImg from '../assets/hero-dermatologist.jpg';
 import medicalEquipmentImg from '../assets/medical-equipment.jpg';
 import doctorConsultationImg from '../assets/doctor-consultation.jpg';
+import skinScanPreviewImg from '../assets/skin-scan-preview.jpg';
 
 const SAMPLE_PREVIEWS = [
   {
@@ -315,15 +316,16 @@ export default function HomePage() {
                 {!shouldReduceMotion && (
                   <motion.div
                     className="scan-beam"
-                    animate={{ top: ['18%', '76%', '18%'] }}
+                    animate={{ top: ['44%', '82%', '44%'] }}
                     transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
                   />
                 )}
 
                 <img
-                  src={heroDermatologistImg}
-                  alt="Dermatologist holding digital dermatoscope and tablet in bright modern clinic"
+                  src={skinScanPreviewImg}
+                  alt="Clinician scanning a mild dry redness patch on a forearm using a smartphone dermatoscope"
                   className="hero-visual-photo"
+                  style={{ objectPosition: 'center center' }}
                 />
               </div>
 
